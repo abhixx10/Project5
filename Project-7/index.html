@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naruto: The Ultimate Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@300;400;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <header>
+        <div class="logo">SHINOBI</div>
+        <nav>
+            <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Search</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><button class="login-btn">Login</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="main-wrapper">
+        <section class="panel hero">
+            <div class="hero-video-overlay"></div>
+            <div class="content">
+                <h1 class="reveal-text">WELCOME TO THE<br><span>SHINOBI REALM</span></h1>
+                <p>Scroll horizontally to explore the Ninja World</p>
+                <div class="scroll-indicator">→</div>
+            </div>
+        </section>
+
+        <section class="panel stack-section">
+            <div class="stack-container">
+                <div class="card active" data-char="Kakashi">
+                    <img src="https://www.pngmart.com/files/13/Naruto-Kakashi-Hatake-PNG-File.png" alt="Kakashi">
+                    <h2>Kakashi Hatake</h2>
+                    <p>The Copy Ninja who has mastered over a thousand jutsu.</p>
+                </div>
+                <div class="card" data-char="Jiraiya">
+                    <img src="https://www.pngmart.com/files/13/Naruto-Jiraiya-PNG-Transparent-Image.png" alt="Jiraiya">
+                    <h2>Jiraiya</h2>
+                    <p>The Toad Sage and teacher of great heroes.</p>
+                </div>
+                <div class="card" data-char="Gaara">
+                    <img src="https://www.pngmart.com/files/13/Naruto-Gaara-PNG-Clipart.png" alt="Gaara">
+                    <h2>Gaara</h2>
+                    <p>The Kazekage who commands the sand itself.</p>
+                </div>
+                <div class="controls">
+                    <button id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                    <button id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel madara-section">
+            <div class="clouds"></div>
+            <img src="https://www.pngmart.com/files/13/Naruto-Madara-Uchiha-PNG-Transparent-Image.png" class="floating-char" alt="Madara">
+            <div class="info">
+                <h2>MADARA UCHIHA</h2>
+                <p>The Ghost of the Uchiha. He desired peace through the Infinite Tsukuyomi, a world of dreams where no one suffers.</p>
+            </div>
+        </section>
+
+        <section class="panel itachi-section">
+            <div class="sharingan-bg"></div>
+            <img src="https://www.pngmart.com/files/13/Naruto-Itachi-Uchiha-PNG-Photos.png" class="itachi-img" alt="Itachi">
+            <div class="info">
+                <h2>ITACHI UCHIHA</h2>
+                <p>Sacrificed his clan, his reputation, and his life to protect the Hidden Leaf Village and his younger brother, Sasuke.</p>
+            </div>
+        </section>
+
+        <section class="panel sasuke-section">
+            <div class="thunder-bolt"></div>
+            <img src="https://www.pngmart.com/files/13/Naruto-Sasuke-Uchiha-PNG-Clipart.png" class="floating-char" alt="Sasuke">
+            <div class="info">
+                <h2>SASUKE UCHIHA</h2>
+                <p>Master of the Eternal Mangekyou Sharingan and Rinnegan. He walks the path of the Lone Shinobi.</p>
+            </div>
+        </section>
+
+        <section class="panel naruto-final">
+            <div class="kurama-aura"></div>
+            <img src="https://www.pngmart.com/files/13/Naruto-Uzumaki-PNG-Transparent-Image.png" class="big-naruto" alt="Naruto">
+            <div class="info">
+                <h2>UZUMAKI NARUTO</h2>
+                <p>The Hero of the Leaf and the 7th Hokage. Together with Kurama, he achieved the ultimate power of Baryon and Sage Mode.</p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p>Built with ❤️ for the Shinobi Community | 2026</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+@import url("https://fonts.cdnfonts.com/css/devil-breeze");
+@import url("https://fonts.cdnfonts.com/css/poppins");
+@import url("https://fonts.cdnfonts.com/css/bimbo");
+
+/* --- Reset & Global --- */
+* {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+}
+
+body {
+  margin: 0;
+  background-color: #1b1b1b;
+  color: #eef8ce;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  /* Background image ko fixed rakha hai taaki model move kare image nahi */
+  background-image: url(https://assets.codepen.io/453571/bg.avif),
+    repeating-linear-gradient(
+      to right,
+      transparent 0 500px,
+      #73814b33 500px 501px
+    );
+  background-size: cover;
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* --- 3D Container (Most Important) --- */
+#container3D {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1; /* Model ko background ke upar rakha hai */
+  pointer-events: none; /* Taaki model text scroll ko block na kare */
+}
+
+/* --- Header Section --- */
+header {
+  padding-block: 1em;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100; /* px hata diya, sirf number rahega */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: rgba(27, 27, 27, 0.4); /* Transparency ke liye RGBA */
+  background-image: repeating-linear-gradient(
+      to right,
+      transparent 0 500px,
+      #eee1 500px 501px
+  );
+}
+
+header .content-fit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: unset !important;
+  padding-block: unset !important;
+}
+
+header .content-fit nav ul {
+  display: flex;
+  gap: 2em;
+  cursor: pointer;
+}
+
+/* --- Layout Sections --- */
+.section {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2; /* Model se upar rakha hai taaki text dikhe */
+  background: transparent !important; /* Agar background solid hoga toh model nahi dikhega */
+}
+
+.content-fit {
+  width: min(1200px, 90vw);
+  margin: auto;
+  min-height: 100vh;
+  position: relative;
+  padding-block: 10em;
+}
+
+.section .decorate {
+  position: fixed;
+  z-index: -1; /* Isse model ke bhi peeche bhej diya */
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* --- Typography & Elements --- */
+#banner .title {
+  color: #d1ff48;
+  font-size: clamp(4em, 10vw, 11em); /* Responsive font size */
+  font-family: "devil breeze", sans-serif;
+  font-weight: bold;
+  position: relative;
+  text-align: center;
+}
+
+#banner .title::before {
+  content: attr(data-before);
+  position: absolute;
+  z-index: -1;
+  color: oklch(0.78 0.17 80.01 / 0.19);
+  mask: linear-gradient(to bottom, #000 -80%, transparent, #000, transparent 200%);
+  -webkit-mask: linear-gradient(to bottom, #000 -80%, transparent, #000, transparent 200%);
+  transform: scaleY(-1) translateY(-0.44lh);
+}
+
+.section .number {
+  font-family: "devil breeze", sans-serif;
+  font-size: 5em;
+  font-weight: bold;
+}
+
+#intro .content-fit {
+  display: flex;
+  gap: 10%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#intro .content-fit .title {
+  font-family: "devil breeze", sans-serif;
+  font-size: 4em;
+  font-weight: bold;
+}
+
+#description .title {
+  font-size: 6em;
+  font-weight: 500;
+}
+
+#contact .content-fit {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+#contact table {
+  width: min(800px, 90vw);
+  padding-top: 2em;
+  font-size: 1.5em;
+  margin: auto;
+}
+
+#contact table td {
+  padding-block: 0.5em;
+  border-bottom: 1px dashed #445022;
+}
+
+#contact .sign {
+  font-size: clamp(3em, 8vw, 10em);
+  font-family: "devil breeze", sans-serif;
+  margin-top: 0.5em;
+}

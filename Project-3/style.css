@@ -1,0 +1,222 @@
+*{
+    margin:0%;
+    padding:0%;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+html,body{
+    height: 100%;
+    width: 100%;
+}
+
+#main{
+    height: 100%;
+    width: 100%;
+}
+
+#header{
+    height: 10vh;
+    width: 100%;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    background-color: white;
+    /* justify-content: space-around; */
+}
+
+
+#logo{
+    margin: 20px;
+    width: 60px;
+}
+
+.text{
+    color: rgb(8, 0, 255);
+    margin: 20px;
+    display: flex;;
+    
+}
+.text:hover{
+    color: aquamarine;
+}
+
+.text6 h3{
+    color: rgb(8, 0, 255);
+    margin: 5px;
+    display: flex;
+}
+.text6 h3:hover{
+    color: aquamarine;
+}
+
+.icon{
+    margin-left: 20px;
+    color: blue;
+    border-radius: 50%;
+    padding: 10px;
+}
+
+.icon:hover{
+    background-color: rgb(196, 251, 233);
+}
+
+#try{
+    background-color: rgb(14, 157, 14);
+    margin-left: 30px;
+    padding: 10px 20px;
+    
+}
+#try:hover{
+    color: aliceblue;
+    background-color: rgb(26, 1, 1);
+}
+
+#contact{
+    margin-left: 220px;
+    color: rgb(4, 109, 190);
+}
+
+#login h4{
+    display: flex;
+    margin-left: 20px;
+    color: blue;
+    border-radius: 50px;
+    padding: 10px;
+}
+
+#login h4:hover{
+     background-color: aquamarine;
+}
+
+#fakeheader{
+    height: 10vh;
+    width: 100%;
+}
+
+#page1{
+    height: 90vh;
+    width: 100%;
+}
+#strip{
+    width: 100%;
+    height: 7%;
+    background-color: blue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+#content{
+    width: 100%;
+    height: 80%;
+    display: flex;
+    background-color: white;
+}
+
+#box1{
+    height: 100%;
+    width: 50%;
+    background-color: white;
+    margin: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+#box1 h1{
+    margin: 50px;
+    font-weight: 600;
+    font-size: 40px;
+    color: rgb(5, 5, 182);
+}
+
+#box1 p{
+    margin: 60px;
+    margin-top: 70px;
+    margin-bottom: 100px;
+}
+
+#buttons{
+    height: 50%;
+    width: 100%;
+    display: flex;
+}
+#button1{
+    margin-left: 20%;
+    border: 2px solid;
+    border-radius: 10px;
+    height: 20%;
+    width: 22%;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    background-color: rgb(2, 169, 241);
+    padding: 14px;
+}
+
+#button1:hover{
+    background-color: rgb(2, 2, 177);
+}
+
+#button2{
+    margin-left: 20%;
+    border: 2px solid;
+    border-radius: 10px;
+    height: 20%;
+    width: 22%;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    color: rgb(3, 119, 243);
+    padding: 14px;
+}
+
+#button2:hover{
+    color: rgb(3, 3, 177);
+    background-color: rgb(179, 251, 255);
+}
+
+#box2{
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    margin-top: 10%;
+    margin-left: 90px;
+    padding: 40px;
+    height: 50%;
+    width: 33%;
+    /* background-color: blue; */
+    border: 2px solid rgb(3, 3, 84);
+    border-radius: 20px;
+}
+
+#box2:hover{
+    background-color: rgb(210, 210, 234);
+}
+
+#heading{
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    color: blue;
+    /* z-index: 999; */
+}
+
+.read1{
+    margin-left: 10px;
+}
+.read1:hover{
+    color: rgb(123, 173, 217);
+}
+
+#page2{
+    height: 90vh;
+    width: 100%;
+    background-color: white;
+}
+

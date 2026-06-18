@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER_MOTION | Nitro Speed Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Outfit:wght@300;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#020202] text-white selection:bg-cyan-500 overflow-x-hidden">
+
+    <div id="canvas-container" class="fixed inset-0 z-0 pointer-events-none opacity-50"></div>
+    <div id="custom-cursor"></div>
+
+    <div id="loader" class="fixed inset-0 z-[10000] bg-black flex flex-col items-center justify-center">
+        <h1 class="text-4xl font-black italic animate-pulse tracking-widest text-cyan-500">INITIATING_NITRO_DRIVE</h1>
+        <div class="w-64 h-1 bg-zinc-800 mt-4 rounded-full overflow-hidden">
+            <div id="load-bar" class="w-0 h-full bg-cyan-500"></div>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-[1000] px-12 py-10 flex justify-between items-center mix-blend-difference">
+        <div class="logo text-4xl font-black italic tracking-tighter text-cyan-500">CYBER_MOTION</div>
+        <div class="hidden lg:flex gap-14 text-[10px] font-bold tracking-[0.6em] uppercase">
+            <a href="#hero" class="nav-item hover:text-cyan-400">Core</a>
+            <a href="#nitro" class="nav-item hover:text-cyan-400">Nitro Tech</a>
+            <a href="#fleet" class="nav-item hover:text-cyan-400">The Armada</a>
+        </div>
+        <div class="flex items-center gap-10">
+            <i data-lucide="shield-check" class="w-6 text-cyan-500"></i>
+            <div class="relative"><i data-lucide="cpu" class="w-6"></i><span class="absolute -top-2 -right-2 bg-cyan-600 text-[10px] px-1.5 rounded-full">20</span></div>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        <section id="hero" class="h-screen flex flex-col justify-center items-center relative">
+            <div class="absolute top-1/4 left-10 text-[10px] tracking-[1em] opacity-30 vertical-text">IGNITE_YOUR_LIMITS</div>
+            <h1 class="text-[17vw] leading-[0.75] font-black italic text-center uppercase tracking-tighter mix-blend-lighten">NITRO<br><span class="text-cyan-600">SPEED</span></h1>
+            <p class="mt-12 tracking-[2em] text-[10px] text-zinc-500 font-bold uppercase">Cybernetic Performance Division • Varanasi 2026</p>
+        </section>
+
+        <section id="nitro" class="min-h-screen flex items-center justify-center px-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                <div class="nitro-visual">
+                    <h2 class="text-[14vw] font-black italic outline-text leading-none">NITRO<br>GRIP</h2>
+                </div>
+                <div class="nitro-info border-l-2 border-cyan-900 pl-12">
+                    <h3 class="text-4xl font-black italic mb-6">AERO DYNAMIC DRIVE</h3>
+                    <p class="text-zinc-400 text-xl leading-relaxed italic">The NITRO GRIP system utilizes elite carbon-fiber tech to ensure 100% traction. From Varanasi to the world.</p>
+                    <button class="mt-10 px-10 py-4 bg-cyan-600 font-black italic uppercase text-xs tracking-widest skew-x-[-15deg] hover:bg-white hover:text-black transition-all">Engage Tech</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="fleet" class="py-40 px-12 relative overflow-hidden">
+            <div id="bg-race" class="absolute top-1/2 left-[-100%] opacity-10 pointer-events-none z-0">
+                <h1 class="text-[25vw] font-black italic text-white whitespace-nowrap">NITRO_SPEED_V12</h1>
+            </div>
+
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-end mb-32 gap-10">
+                <h2 class="text-8xl font-black italic uppercase leading-none">THE<br><span class="text-cyan-600">ARMADA</span></h2>
+                <p class="text-zinc-600 font-bold uppercase tracking-[0.5em] text-sm">20 Combat Ready Supercars</p>
+            </div>
+            <div id="cyberGrid" class="relative z-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-12"></div>
+        </section>
+
+        <footer class="bg-[#010101] pt-40 pb-20 px-12 border-t border-cyan-900/30">
+            <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-4 gap-24">
+                <div class="col-span-2">
+                    <h2 class="text-6xl font-black italic mb-10 text-cyan-500 tracking-tighter">CYBER_MOTION.</h2>
+                    <p class="text-zinc-500 text-2xl leading-relaxed italic max-w-xl">Varanasi's first elite performance hub.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-black uppercase tracking-widest mb-10 text-xs">Origin</h4>
+                    <p class="text-zinc-400 font-bold leading-loose italic">DLW Industrial Area<br>Varanasi, UP 221004</p>
+                </div>
+            </div>
+            <div class="mt-40 pt-10 border-t border-zinc-900 text-center text-[10px] text-zinc-700 font-black uppercase tracking-[0.5em]">
+                <p>© 2026 CYBER_MOTION | SPEED UNLIMITED</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

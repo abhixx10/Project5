@@ -1,0 +1,54 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+html,body{
+    width: 100%;
+    height: 100%;
+}
+
+#main{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+h1{
+    font-weight: normal;
+}
+.shape{
+    margin-top: 10px;
+    margin-left: 10px;
+    width: 200px;
+    height: 200px;
+    border: 1px solid black;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+#circle{
+    /* background-color: aqua; */
+    border-radius: 50%;
+}
+#square:hover{
+    background-color: aqua;
+
+}
+#circle:hover{
+    background-color: rgb(133, 206, 69);
+}
+#diamond:hover{
+    background-color: blueviolet;
+}
+#diamond{
+    /* background-color: rgb(70, 91, 196); */
+    rotate: 45deg;
+    margin-top: 50px;
+}
+#diamond h1{
+    rotate: -45deg;
+}

@@ -1,0 +1,41 @@
+:root { --orange: #ff6600; --purple: #7a2eff; --dark: #0a0a0a; }
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+body { background: var(--dark); color: white; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+/* Custom Cursor */
+#cursor { width: 15px; height: 15px; background: var(--orange); border-radius: 50%; position: fixed; z-index: 9999; pointer-events: none; mix-blend-mode: difference; }
+
+header { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; padding: 25px 50px; z-index: 1000; background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); }
+.logo { font-family: 'Bangers'; font-size: 2.5rem; color: var(--orange); letter-spacing: 2px; }
+nav ul { display: flex; list-style: none; gap: 30px; align-items: center; }
+nav ul li a { text-decoration: none; color: white; font-weight: 600; font-size: 14px; text-transform: uppercase; }
+.login-btn { background: var(--orange); border: none; padding: 8px 25px; border-radius: 20px; color: white; font-weight: bold; }
+
+.main-wrapper { display: flex; width: 600vw; height: 100vh; }
+.panel { width: 100vw; height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+/* Hero Section */
+.hero span { color: var(--orange); -webkit-text-stroke: 1px white; }
+.reveal-text { font-family: 'Bangers'; font-size: 8vw; line-height: 0.9; text-align: center; }
+
+/* Card Stack */
+.stack-container { width: 350px; height: 500px; position: relative; }
+.card { position: absolute; width: 100%; height: 100%; background: #151515; border: 2px solid var(--orange); border-radius: 20px; display: flex; flex-direction: column; align-items: center; padding: 20px; text-align: center; opacity: 0; transition: 0.5s ease-in-out; transform: scale(0.8) translateY(50px); }
+.card.active { opacity: 1; transform: scale(1) translateY(0); z-index: 5; }
+.card img { height: 60%; margin-bottom: 20px; filter: drop-shadow(0 0 15px var(--orange)); }
+.controls { position: absolute; width: 130%; left: -15%; top: 50%; display: flex; justify-content: space-between; }
+.controls button { background: var(--orange); border: none; width: 50px; height: 50px; border-radius: 50%; color: white; font-size: 20px; }
+
+/* Character Sections */
+.floating-char { height: 85vh; z-index: 2; }
+.info { position: absolute; bottom: 10%; left: 10%; max-width: 450px; z-index: 10; background: rgba(0,0,0,0.6); padding: 30px; border-left: 5px solid var(--orange); }
+.info h2 { font-family: 'Bangers'; font-size: 4rem; margin-bottom: 10px; color: var(--orange); }
+
+/* Background Animations */
+.clouds { position: absolute; top: 0; left: 0; width: 200%; height: 100%; background: url('https://www.transparenttextures.com/patterns/cloudy-day.png'); opacity: 0.2; }
+.sharingan-bg { position: absolute; width: 600px; height: 600px; background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Mangekyou_Sharingan_Itachi.svg/1200px-Mangekyou_Sharingan_Itachi.svg.png') no-repeat center; background-size: contain; opacity: 0.08; }
+.big-naruto { height: 130vh; z-index: 1; filter: drop-shadow(0 0 50px #ffcc00); }
+
+footer { position: fixed; bottom: 0; width: 100%; padding: 15px 50px; display: flex; justify-content: space-between; background: rgba(0,0,0,0.8); font-size: 12px; z-index: 1000; }
+.socials a { color: white; margin-right: 20px; font-size: 1.2rem; transition: 0.3s; }
+.socials a:hover { color: var(--orange); }
