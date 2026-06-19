@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>🏎️ AutoElite - Premium Car Showcase</title>
+    
+    <!-- ===== FONTS & ICONS ===== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    
+    <!-- ===== CSS ===== -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+    PRELOADER
+    ============================================================ -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="loader-car"><i class="fas fa-car"></i></div>
+            <div class="loader-text">Loading<span>.</span><span>.</span><span>.</span></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    HEADER / NAVIGATION
+    ============================================================ -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <span>Auto<span>Elite</span></span>
+            </div>
+            
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#cars">Cars</a></li>
+                    <li><a href="#brands">Brands</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    HERO SECTION
+    ============================================================ -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-crown"></i> World's Finest Automobiles
+            </div>
+            <h1 class="hero-title">
+                Discover Your<br/>
+                <span class="gradient-text">Dream Car</span>
+            </h1>
+            <p class="hero-desc">
+                Explore the most exclusive collection of luxury and sports cars. 
+                From classic beauties to futuristic hypercars.
+            </p>
+            <div class="hero-buttons">
+                <a href="#cars" class="btn-primary">
+                    <i class="fas fa-search"></i> Explore Cars
+                </a>
+                <a href="#brands" class="btn-secondary">
+                    <i class="fas fa-building"></i> View Brands
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">200+</span>
+                    <span class="hero-stat-label">Premium Cars</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">15+</span>
+                    <span class="hero-stat-label">Top Brands</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">4.9★</span>
+                    <span class="hero-stat-label">User Rating</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    BRANDS SECTION
+    ============================================================ -->
+    <section class="brands" id="brands">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">BRANDS</span>
+                <h2 class="section-title">Top <span class="gradient-text">Automotive</span> Brands</h2>
+                <p class="section-desc">Explore the world's most prestigious car manufacturers</p>
+            </div>
+            
+            <div class="brands-grid" id="brandsGrid">
+                <!-- Brands will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CARS SECTION
+    ============================================================ -->
+    <section class="cars" id="cars">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">COLLECTION</span>
+                <h2 class="section-title">Featured <span class="gradient-text">Cars</span></h2>
+                <p class="section-desc">Handpicked selection of the most iconic automobiles</p>
+            </div>
+            
+            <div class="cars-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="sports">Sports</button>
+                <button class="filter-btn" data-filter="luxury">Luxury</button>
+                <button class="filter-btn" data-filter="supercar">Supercar</button>
+                <button class="filter-btn" data-filter="classic">Classic</button>
+            </div>
+            
+            <div class="cars-grid" id="carsGrid">
+                <!-- Cars will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    3D CAR VIEWER SECTION
+    ============================================================ -->
+    <section class="car-3d-viewer" id="car3d">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">3D EXPERIENCE</span>
+                <h2 class="section-title">Interactive <span class="gradient-text">3D Viewer</span></h2>
+                <p class="section-desc">Experience the car in 360° with our interactive 3D viewer</p>
+            </div>
+            
+            <div class="viewer-container">
+                <div class="viewer-frame" id="viewerFrame">
+                    <iframe 
+                        id="car3dIframe"
+                        src="https://sketchfab.com/models/4f5f6c5c3d7a4c9b8e6f3a2b1c9d8e7f/embed?autospin=1&autostart=1&preload=1&ui_theme=dark"
+                        frameborder="0"
+                        allow="autoplay; fullscreen; xr-spatial-tracking"
+                        allowfullscreen
+                        mozallowfullscreen="true"
+                        webkitallowfullscreen="true"
+                    ></iframe>
+                    <div class="viewer-overlay">
+                        <div class="viewer-label">
+                            <i class="fas fa-cube"></i>
+                            <span>360° Interactive View</span>
+                        </div>
+                        <button class="viewer-fullscreen" id="viewerFullscreen">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="viewer-info">
+                    <h3>Lamborghini Aventador SVJ</h3>
+                    <p>V12 Engine • 770 HP • 0-60 in 2.8s</p>
+                    <div class="viewer-controls">
+                        <button class="viewer-btn active" data-model="lamborghini">
+                            <i class="fas fa-car"></i> Aventador
+                        </button>
+                        <button class="viewer-btn" data-model="ferrari">
+                            <i class="fas fa-car"></i> Ferrari
+                        </button>
+                        <button class="viewer-btn" data-model="porsche">
+                            <i class="fas fa-car"></i> Porsche
+                        </button>
+                        <button class="viewer-btn" data-model="mclaren">
+                            <i class="fas fa-car"></i> McLaren
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FEATURES SECTION
+    ============================================================ -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">WHY CHOOSE US</span>
+                <h2 class="section-title">Premium <span class="gradient-text">Features</span></h2>
+                <p class="section-desc">Experience excellence with our top-tier services</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Certified Quality</h3>
+                    <p>Every car undergoes rigorous inspection and certification process.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>24/7 Support</h3>
+                    <p>Our expert team is always available to assist you anytime.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+                    <h3>Flexible Financing</h3>
+                    <p>Customized payment plans to suit your budget and needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Easy Returns</h3>
+                    <p>Hassle-free return policy with full customer satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    TESTIMONIALS SECTION
+    ============================================================ -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">TESTIMONIALS</span>
+                <h2 class="section-title">What Our <span class="gradient-text">Clients</span> Say</h2>
+                <p class="section-desc">Real stories from our happy customers</p>
+            </div>
+            
+            <div class="testimonials-slider swiper" id="testimonialsSlider">
+                <div class="swiper-wrapper" id="testimonialsWrapper">
+                    <!-- Testimonials loaded by JavaScript -->
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CONTACT / NEWSLETTER SECTION
+    ============================================================ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-content">
+                    <span class="section-tag">STAY UPDATED</span>
+                    <h2>Subscribe to Our <span class="gradient-text">Newsletter</span></h2>
+                    <p>Get the latest updates on new arrivals, exclusive offers, and more.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Enter your email address" required />
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i> Subscribe
+                        </button>
+                    </form>
+                    <div class="contact-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="contact-image">
+                    <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&h=400&fit=crop" alt="Luxury Car" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">
+                        <i class="fas fa-car"></i>
+                        <span>Auto<span>Elite</span></span>
+                    </div>
+                    <p>Your premium destination for luxury and sports cars.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#cars">Cars</a></li>
+                        <li><a href="#brands">Brands</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Lane, Dubai</li>
+                        <li><i class="fas fa-phone"></i> +1 (800) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@autoelite.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AutoElite. All rights reserved. Made with <i class="fas fa-heart"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    CHATBOT (Draggable)
+    ============================================================ -->
+    <div class="chatbot-wrapper" id="chatbotWrapper">
+        <div class="chatbot-toggle" id="chatbotToggle">
+            <i class="fas fa-robot"></i>
+            <span class="chatbot-badge">1</span>
+        </div>
+        
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header" id="chatbotHeader">
+                <div class="chatbot-header-info">
+                    <i class="fas fa-robot"></i>
+                    <div>
+                        <span class="chatbot-name">AutoAssist</span>
+                        <span class="chatbot-status">Online</span>
+                    </div>
+                </div>
+                <div class="chatbot-header-actions">
+                    <button class="chatbot-minimize" id="chatbotMinimize">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button class="chatbot-close" id="chatbotClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chatbot-msg bot">
+                    <div class="chatbot-msg-content">
+                        <i class="fas fa-robot"></i>
+                        <p>Hello! 👋 I'm AutoAssist. How can I help you today?</p>
+                    </div>
+                    <span class="chatbot-msg-time">Just now</span>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" id="chatbotInput" placeholder="Type your message..." />
+                <button id="chatbotSend">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="chatbot.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
