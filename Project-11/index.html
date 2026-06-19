@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>💰 3D FinancePro - Smart Finance Dashboard</title>
+    
+    <!-- ===== EXTERNAL LIBRARIES ===== -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- ===== CSS ===== -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+    LOGIN PAGE
+    ============================================================ -->
+    <div id="loginPage" class="login-page active">
+        <div class="login-container">
+            <!-- Left Side - Branding -->
+            <div class="login-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <h1>Finance<span>Pro</span></h1>
+                <p class="brand-tagline">Smart Finance Management with 3D Analytics</p>
+                <div class="brand-features">
+                    <span><i class="fas fa-check-circle"></i> 3D Visual Analytics</span>
+                    <span><i class="fas fa-check-circle"></i> Real-time Dashboard</span>
+                    <span><i class="fas fa-check-circle"></i> Secure Transactions</span>
+                    <span><i class="fas fa-check-circle"></i> AI-powered Insights</span>
+                </div>
+                <div class="brand-3d-preview">
+                    <div id="login3DContainer"></div>
+                </div>
+            </div>
+            
+            <!-- Right Side - Login Form -->
+            <div class="login-form-wrapper">
+                <div class="login-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access your finance dashboard</p>
+                </div>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="rahul@financepro.com" value="rahul@financepro.com" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" value="password123" required />
+                        <span class="password-toggle" onclick="togglePassword()">
+                            <i class="fas fa-eye"></i>
+                        </span>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" checked /> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Sign In
+                    </button>
+                    
+                    <div class="social-login">
+                        <p>Or continue with</p>
+                        <div class="social-icons">
+                            <button type="button"><i class="fab fa-google"></i></button>
+                            <button type="button"><i class="fab fa-github"></i></button>
+                            <button type="button"><i class="fab fa-facebook-f"></i></button>
+                            <button type="button"><i class="fab fa-apple"></i></button>
+                        </div>
+                    </div>
+                    
+                    <p class="signup-link">
+                        Don't have an account? <a href="#">Sign Up</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    MAIN DASHBOARD
+    ============================================================ -->
+    <div id="dashboardApp" class="dashboard-app hidden">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-coins"></i>
+                <span>Finance<span>Pro</span></span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                    <span class="nav-badge">Live</span>
+                </a>
+                <a class="nav-item" data-page="transactions">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Transactions</span>
+                    <span class="nav-badge">24</span>
+                </a>
+                <a class="nav-item" data-page="budget">
+                    <i class="fas fa-wallet"></i>
+                    <span>Budget</span>
+                </a>
+                <a class="nav-item" data-page="investments">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Investments</span>
+                    <span class="nav-badge">+12%</span>
+                </a>
+                <a class="nav-item" data-page="savings">
+                    <i class="fas fa-piggy-bank"></i>
+                    <span>Savings</span>
+                </a>
+                <a class="nav-item" data-page="analytics">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Analytics</span>
+                </a>
+                <a class="nav-item" data-page="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+                <a class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=Rahul+Sharma&background=10b981&color=fff&size=40" alt="User" />
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Rahul Sharma</span>
+                        <span class="user-role">Premium User</span>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content">
+            
+            <!-- ===== HEADER ===== -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                    <span class="page-subtitle">Welcome back, Rahul!</span>
+                </div>
+                
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search transactions..." id="searchInput" />
+                        <kbd>⌘K</kbd>
+                    </div>
+                    
+                    <button class="icon-btn notification-btn" id="notifBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </button>
+                    
+                    <button class="icon-btn theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    
+                    <button class="icon-btn" id="fullscreenBtn">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ===== DASHBOARD PAGE ===== -->
+            <div class="page-content" id="dashboard">
+                
+                <!-- ===== 3D HERO SECTION ===== -->
+                <section class="hero-3d-section">
+                    <div class="hero-3d-container" id="hero3DContainer">
+                        <!-- Three.js renders here -->
+                    </div>
+                    <div class="hero-overlay">
+                        <div class="hero-stats">
+                            <div class="hero-stat">
+                                <span class="hero-stat-label">Total Portfolio</span>
+                                <span class="hero-stat-value">$247,850</span>
+                                <span class="hero-stat-change positive">↑ 18.4%</span>
+                            </div>
+                            <div class="hero-stat-divider"></div>
+                            <div class="hero-stat">
+                                <span class="hero-stat-label">Today's Gain</span>
+                                <span class="hero-stat-value">+$1,240</span>
+                                <span class="hero-stat-change positive">↑ 2.3%</span>
+                            </div>
+                            <div class="hero-stat-divider"></div>
+                            <div class="hero-stat">
+                                <span class="hero-stat-label">Active Investments</span>
+                                <span class="hero-stat-value">36</span>
+                                <span class="hero-stat-change positive">↑ 4</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== STATS CARDS ===== -->
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-arrow-up"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Income</span>
+                            <span class="stat-value">$12,450</span>
+                            <span class="stat-change positive">↑ 12.5%</span>
+                        </div>
+                        <div class="stat-chart mini-chart" data-type="income"></div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon red"><i class="fas fa-arrow-down"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Expenses</span>
+                            <span class="stat-value">$8,230</span>
+                            <span class="stat-change negative">↓ 3.2%</span>
+                        </div>
+                        <div class="stat-chart mini-chart" data-type="expense"></div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fas fa-wallet"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Net Balance</span>
+                            <span class="stat-value">$4,220</span>
+                            <span class="stat-change positive">↑ 8.7%</span>
+                        </div>
+                        <div class="stat-chart mini-chart" data-type="balance"></div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-credit-card"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Savings</span>
+                            <span class="stat-value">$15,800</span>
+                            <span class="stat-change positive">↑ 5.3%</span>
+                        </div>
+                        <div class="stat-chart mini-chart" data-type="savings"></div>
+                    </div>
+                </section>
+
+                <!-- ===== CHARTS ROW ===== -->
+                <section class="charts-row">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-bar"></i> Income vs Expenses</h3>
+                            <div class="chart-controls">
+                                <button class="chart-period active" data-period="week">Week</button>
+                                <button class="chart-period" data-period="month">Month</button>
+                                <button class="chart-period" data-period="year">Year</button>
+                            </div>
+                        </div>
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-pie-chart"></i> Spending by Category</h3>
+                            <span class="chart-badge">This Month</span>
+                        </div>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- ===== TRANSACTIONS + BUDGET ===== -->
+                <section class="double-grid">
+                    <!-- Recent Transactions -->
+                    <div class="transactions-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-list-ul"></i> Recent Transactions</h3>
+                            <a href="#" class="view-all">View All →</a>
+                        </div>
+                        <div class="transactions-list" id="transactionList"></div>
+                    </div>
+                    
+                    <!-- Budget Progress -->
+                    <div class="budget-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-chart-pie"></i> Budget Overview</h3>
+                            <span class="budget-month">June 2024</span>
+                        </div>
+                        <div class="budget-items" id="budgetItems"></div>
+                    </div>
+                </section>
+
+                <!-- ===== QUICK ACTIONS ===== -->
+                <section class="quick-actions">
+                    <div class="action-card" data-action="income">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add Income</span>
+                        <small>+ New Transaction</small>
+                    </div>
+                    <div class="action-card" data-action="expense">
+                        <i class="fas fa-minus-circle"></i>
+                        <span>Add Expense</span>
+                        <small>Track Spending</small>
+                    </div>
+                    <div class="action-card" data-action="transfer">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transfer</span>
+                        <small>Between Accounts</small>
+                    </div>
+                    <div class="action-card" data-action="report">
+                        <i class="fas fa-file-invoice"></i>
+                        <span>Generate Report</span>
+                        <small>PDF Export</small>
+                    </div>
+                    <div class="action-card" data-action="ai">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Insights</span>
+                        <small>Smart Analysis</small>
+                    </div>
+                    <div class="action-card" data-action="goal">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Set Goal</span>
+                        <small>Financial Targets</small>
+                    </div>
+                </section>
+
+                <!-- ===== FOOTER ===== -->
+                <footer class="dashboard-footer">
+                    <p>© 2024 FinancePro - Smart Finance Management with 3D Analytics</p>
+                    <div class="footer-links">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Support</a>
+                        <a href="#">API</a>
+                    </div>
+                    <span class="footer-version">v3.2.1</span>
+                </footer>
+            </div>
+
+            <!-- ===== OTHER PAGES ===== -->
+            <div class="page-content hidden" id="transactions">Transactions Page</div>
+            <div class="page-content hidden" id="budget">Budget Page</div>
+            <div class="page-content hidden" id="investments">Investments Page</div>
+            <div class="page-content hidden" id="savings">Savings Page</div>
+            <div class="page-content hidden" id="analytics">AI Analytics Page</div>
+            <div class="page-content hidden" id="reports">Reports Page</div>
+            <div class="page-content hidden" id="settings">Settings Page</div>
+        </main>
+    </div>
+
+    <!-- ============================================================
+    JAVASCRIPT
+    ============================================================ -->
+    <script src="3d-model.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
